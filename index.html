@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cy Bear Cyber Resilience Sessions (2026 - 2027)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            yellow: '#FBBF24',
+                            amber: '#D97706',
+                            cyberpunk: '#F43F5E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+                        dyslexic: ['OpenDyslexic', 'Comic Sans MS', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for vibrant cyber-themed icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Cyberpunk hexagon grid background */
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+        }
+        .dark .cyber-grid {
+            background-image: linear-gradient(to right, rgba(14, 165, 233, 0.1) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(14, 165, 233, 0.1) 1px, transparent 1px);
+        }
+        
+        /* Dyslexic font support */
+        .font-dyslexic {
+            font-family: 'OpenDyslexic', 'Comic Sans MS', cursive, sans-serif !important;
+        }
+
+        /* High contrast utilities overrides */
+        .high-contrast {
+            background-color: #000000 !important;
+            color: #ffffff !important;
+        }
+        .high-contrast-card {
+            background-color: #111111 !important;
+            border: 3px solid #ffff00 !important;
+            color: #ffffff !important;
+        }
+        .high-contrast-text {
+            color: #ffff00 !important;
+        }
+        .high-contrast-button {
+            background-color: #ffff00 !important;
+            color: #000000 !important;
+            border: 2px solid #ffffff !important;
+        }
+
+        /* Animated badge glow */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.6); }
+            50% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.9); }
+        }
+        .glow-honey {
+            animation: pulse-glow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans transition-colors duration-300 cyber-grid relative">
+
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-cyber-600 text-white px-4 py-2 rounded-lg z-50 shadow-lg font-semibold">
+        Skip to main content
+    </a>
+
+    <!-- Top Accessible Tool bar -->
+    <header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl" aria-hidden="true">🐻🐝</span>
+                <span class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-amber-500 to-cyber-500 bg-clip-text text-transparent">
+                    Cy Bear Cyber Resilience
+                </span>
+            </div>
+
+            <!-- Accessibility & Theme Suite -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <!-- Text Resize Controller -->
+                <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-1 space-x-1" role="group" aria-label="Text Size Controls">
+                    <button onclick="changeTextSize('small')" class="p-1.5 text-xs rounded hover:bg-white dark:hover:bg-slate-700 font-medium" title="Small Text">A-</button>
+                    <button onclick="changeTextSize('normal')" class="p-1.5 text-sm rounded bg-white dark:bg-slate-700 shadow-sm font-bold" title="Normal Text" id="btn-text-normal">A</button>
+                    <button onclick="changeTextSize('large')" class="p-1.5 text-base rounded hover:bg-white dark:hover:bg-slate-700 font-medium" title="Large Text">A+</button>
+                    <button onclick="changeTextSize('xlarge')" class="p-1.5 text-lg rounded hover:bg-white dark:hover:bg-slate-700 font-medium" title="Extra Large Text">A++</button>
+                </div>
+
+                <!-- Font Dyslexia Toggle -->
+                <button onclick="toggleDyslexicFont()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" title="Toggle Dyslexic-Friendly Font" aria-label="Toggle Dyslexic Font">
+                    <i class="fa-solid fa-eye text-sm sm:text-base"></i>
+                </button>
+
+                <!-- Contrast Mode Button -->
+                <button onclick="toggleContrastMode()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" title="Toggle High Contrast Mode" aria-label="Toggle High Contrast">
+                    <i class="fa-solid fa-circle-half-stroke text-sm sm:text-base"></i>
+                </button>
+
+                <!-- Dark Mode Button -->
+                <button onclick="toggleDarkMode()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm sm:text-base"></i>
+                </button>
+
+                <!-- Planner Quick View Badge -->
+                <a href="#planner-section" class="relative p-2 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20" aria-label="View Saved Sessions">
+                    <i class="fa-solid fa-star text-sm sm:text-base"></i>
+                    <span id="planner-count" class="absolute -top-1 -right-1 bg-cyberpunk text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Welcome Hero Area -->
+        <section class="relative bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden mb-12 border border-slate-800">
+            <!-- Neon background visual designs -->
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-cyber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <!-- Mascot & Badge Area -->
+                <div class="lg:col-span-4 flex flex-col items-center justify-center text-center">
+                    <!-- Cy Bear Mascot SVG -->
+                    <div class="relative w-48 h-48 bg-slate-800/80 rounded-full flex items-center justify-center border-4 border-amber-400 glow-honey shadow-lg mb-4">
+                        <svg class="w-40 h-40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cy Bear Mascot">
+                            <!-- Bear Head Backing -->
+                            <ellipse cx="50" cy="53" rx="30" ry="26" fill="#8B4513" />
+                            <!-- Bear Left Ear -->
+                            <circle cx="25" cy="35" r="12" fill="#8B4513" />
+                            <circle cx="25" cy="35" r="7" fill="#CD853F" />
+                            <!-- Bear Right Ear -->
+                            <circle cx="75" cy="35" r="12" fill="#8B4513" />
+                            <circle cx="75" cy="35" r="7" fill="#CD853F" />
+                            <!-- Bear Muzzle -->
+                            <ellipse cx="50" cy="62" rx="14" ry="10" fill="#FFDEAD" />
+                            <!-- Cyber Visor / Glasses -->
+                            <rect x="22" y="42" width="56" height="12" rx="4" fill="#00FFFF" opacity="0.9" />
+                            <line x1="22" y1="48" x2="78" y2="48" stroke="#FFFFFF" stroke-width="2" />
+                            <circle cx="35" cy="48" r="3" fill="#000" />
+                            <circle cx="65" cy="48" r="3" fill="#000" />
+                            <!-- Cyber Nose -->
+                            <polygon points="46,58 54,58 50,64" fill="#1E293B" />
+                            <!-- Cyber Shield Emblem on Chest -->
+                            <path d="M50,78 L58,82 L58,88 L50,94 L42,88 L42,82 Z" fill="#0EA5E9" />
+                            <path d="M50,81 L55,84 L55,87 L50,91 L45,87 L45,84 Z" fill="#FBBF24" />
+                        </svg>
+                        
+                        <!-- Floating Honey Bee Helper SVG -->
+                        <div class="absolute -right-3 -bottom-3 w-16 h-16 bg-amber-400 border-2 border-slate-900 rounded-full flex items-center justify-center shadow-lg">
+                            <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cy Bee Mascot">
+                                <ellipse cx="50" cy="50" rx="18" ry="14" fill="#FBBF24" />
+                                <path d="M38,40 L38,60 M50,36 L50,64 M62,40 L62,60" stroke="#000" stroke-width="4" />
+                                <circle cx="36" cy="46" r="3" fill="#000" />
+                                <!-- Cyber headset antenna -->
+                                <line x1="36" y1="46" x2="30" y2="34" stroke="#0EA5E9" stroke-width="2" />
+                                <circle cx="30" cy="34" r="2" fill="#0EA5E9" />
+                                <!-- Translucent Wings -->
+                                <ellipse cx="46" cy="30" rx="6" ry="10" fill="#E0F2FE" opacity="0.8" />
+                                <ellipse cx="56" cy="30" rx="6" ry="10" fill="#E0F2FE" opacity="0.8" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-950 tracking-wider uppercase mb-1">
+                        <i class="fa-solid fa-shield-halved mr-1"></i> Cyber Security Hero
+                    </span>
+                    <p class="text-slate-400 text-xs italic">Scotland Cyber Resilience Strategy 2025-2030</p>
+                </div>
+
+                <!-- Text Presentation and Stats -->
+                <div class="lg:col-span-8 flex flex-col justify-center">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
+                        Cy Bear & Cy Bee's <br class="hidden sm:inline">
+                        <span class="text-amber-400">Cyber Resilience Sessions</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mb-6">
+                        In today's digital world, helping young learners stay secure online is as important as locking our front doors. Join Cy Bear, Cy Bee, and outstanding specialist leads across Scotland for fun, accessible 30-minute read-along storytelling and educator webinars. 
+                    </p>
+                    
+                    <!-- Quick Stats Highlights -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-800/50 p-4 rounded-2xl border border-slate-700">
+                        <div class="text-center sm:text-left border-r border-slate-700/50 last:border-0 pr-2">
+                            <span class="block text-2xl font-bold text-cyber-400">30+</span>
+                            <span class="text-xs text-slate-400">Interactive Sessions</span>
+                        </div>
+                        <div class="text-center sm:text-left border-r border-slate-700/50 last:border-0 sm:pl-2 pr-2">
+                            <span class="block text-2xl font-bold text-amber-400">4</span>
+                            <span class="text-xs text-slate-400">Diverse Series Types</span>
+                        </div>
+                        <div class="text-center sm:text-left border-r border-slate-700/50 last:border-0 sm:pl-2 pr-2">
+                            <span class="block text-2xl font-bold text-green-400">100%</span>
+                            <span class="text-xs text-slate-400">Free to Register</span>
+                        </div>
+                        <div class="text-center sm:text-left sm:pl-2">
+                            <span class="block text-2xl font-bold text-purple-400">ASN/GME</span>
+                            <span class="text-xs text-slate-400">Fully Accessible</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Alert Countdown Indicator -->
+        <div class="bg-gradient-to-r from-amber-500/10 to-cyber-500/10 border border-amber-500/30 dark:border-cyber-500/30 rounded-2xl p-4 mb-12 flex flex-col md:flex-row items-center justify-between">
+            <div class="flex items-center space-x-3 mb-3 md:mb-0">
+                <span class="flex h-3 w-3 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+                </span>
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        Next Up: <span id="next-session-title" class="text-cyber-500 dark:text-cyber-400">Educator Webinar with Eva Wilkinson</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Stay tuned for tips, symbol resources, and password creation games!</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-sm">
+                <span class="font-bold text-slate-700 dark:text-slate-300">Countdown:</span>
+                <span id="countdown-timer" class="px-3 py-1 bg-slate-900 text-white rounded-lg font-mono tracking-wider font-semibold glow-honey text-xs sm:text-sm">
+                    Calculating...
+                </span>
+            </div>
+        </div>
+
+        <!-- Interactive Core Series Tabs (The 4 Session Categories) -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center space-x-2">
+                <i class="fa-solid fa-compass text-amber-500"></i>
+                <span>Explore the Series Pathways</span>
+            </h2>
+            
+            <!-- Tab buttons -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 bg-slate-100 dark:bg-slate-900 p-1.5 rounded-2xl mb-6 border border-slate-200 dark:border-slate-800" role="tablist" aria-label="Cyber Resilience Pathways">
+                <button onclick="switchTab('tab-educator')" id="btn-tab-educator" class="tab-btn py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyber-500" role="tab" aria-selected="true" aria-controls="pane-educator">
+                    🎓 Educators
+                </button>
+                <button onclick="switchTab('tab-children')" id="btn-tab-children" class="tab-btn py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyber-500" role="tab" aria-selected="false" aria-controls="pane-children">
+                    📖 Children (4-7)
+                </button>
+                <button onclick="switchTab('tab-asn')" id="btn-tab-asn" class="tab-btn py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyber-500" role="tab" aria-selected="false" aria-controls="pane-asn">
+                    ♿ ASN Support
+                </button>
+                <button onclick="switchTab('tab-gme')" id="btn-tab-gme" class="tab-btn py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyber-500" role="tab" aria-selected="false" aria-controls="pane-gme">
+                    🦄 Gàidhlig (GME)
+                </button>
+            </div>
+
+            <!-- Tab Content Panes -->
+            <div class="relative bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 dark:border-slate-800 min-h-[300px]">
+                
+                <!-- 1. Educator Webinar Pane -->
+                <div id="pane-educator" class="tab-pane hidden space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-cyber-100 text-cyber-800 dark:bg-cyber-900/30 dark:text-cyber-400">Professional Development</span>
+                            <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-slate-100">Educator Webinar</h3>
+                        </div>
+                        <div class="mt-2 md:mt-0 text-sm text-slate-500 dark:text-slate-400">
+                            <strong>Target Audience:</strong> Practitioners (ELC, ASN, Primary, Childminders)
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-4">
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Join <strong>Eva Wilkinson</strong> in this informative 30-minute overview introducing Scotland's fresh cyber resilience story for younger learners, <span class="italic font-semibold">"Cy Bear at School: Keeping Safe and Secure Online."</span> Discover read-along opportunities designed to cultivate digital literacy safely and creatively.
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Helping children construct early digital habits is just as vital as instructing them on physical security (e.g. looking both ways when crossing). Grounded in the <span class="font-semibold">Strategic Framework for a Cyber Resilient Scotland (2025-2030)</span>, we demystify strong passcodes and cyber basics using colorful storybooks, symbol visual aids, and simple metaphors.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-3">
+                            <h4 class="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info text-cyber-500"></i> Session Details
+                            </h4>
+                            <ul class="text-sm space-y-2 text-slate-600 dark:text-slate-400">
+                                <li><strong class="text-slate-700 dark:text-slate-200">Duration:</strong> 30 Minutes</li>
+                                <li><strong class="text-slate-700 dark:text-slate-200">Lead Presenter:</strong> Eva Wilkinson</li>
+                                <li><strong class="text-slate-700 dark:text-slate-200">Recording Status:</strong> Educator sessions only (Read Alongs are live and not recorded).</li>
+                            </ul>
+                            <a href="https://www.parentclub.scot/articles/tips-creating-strong-passwords-stay-secure-online?utm_source=print&utm_medium=qr&utm_id=cybear" target="_blank" class="block w-full text-center mt-4 bg-cyber-500 hover:bg-cyber-600 text-white font-semibold py-2 px-4 rounded-xl text-xs transition-all shadow-sm">
+                                <i class="fa-solid fa-book-open mr-1"></i> Read Book on Parent Club
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Children's Read Along Pane -->
+                <div id="pane-children" class="tab-pane hidden space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">Classroom Read Along</span>
+                            <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-slate-100">Children's Read Along (Ages 4-7)</h3>
+                        </div>
+                        <div class="mt-2 md:mt-0 text-sm text-slate-500 dark:text-slate-400">
+                            <strong>Target Audience:</strong> Children Early & First Level (Ages 4-7)
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-4">
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Gather your children around the screen! In this charming story, <strong class="text-amber-500">Cy Bear</strong> and his best friend <strong class="text-amber-500">Cy Bee</strong> embark on a bustling adventure through school. 
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                From playground mysteries to cybersecurity lessons, children learn vital habits, teamwork, and strong password concepts. Turn every little learner in your classroom or home into a real Cyber Security Hero!
+                            </p>
+                            <p class="text-rose-500 font-semibold text-xs flex items-center gap-1.5 bg-rose-50 dark:bg-rose-950/20 p-2.5 rounded-lg border border-rose-200 dark:border-rose-950/50">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                Notice: To keep this safe and interactive for minors, read-along sessions are held LIVE and are NOT recorded.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-3">
+                            <h4 class="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                <i class="fa-solid fa-star text-amber-500"></i> Cyber Hero Checklist
+                            </h4>
+                            <ul class="text-sm space-y-2 text-slate-600 dark:text-slate-400">
+                                <li><i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> Fun, friendly characters (Ages 4-7)</li>
+                                <li><i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> Cyber safety metaphors explained simply</li>
+                                <li><i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> Interactive Q&amp;A directly with Eva</li>
+                            </ul>
+                            <a href="https://www.parentclub.scot/articles/tips-creating-strong-passwords-stay-secure-online?utm_source=print&utm_medium=qr&utm_id=cybear" target="_blank" class="block w-full text-center mt-4 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2 px-4 rounded-xl text-xs transition-all shadow-sm">
+                                <i class="fa-solid fa-book-open mr-1"></i> Access E-Book Online
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Children's ASN Read Along Pane -->
+                <div id="pane-asn" class="tab-pane hidden space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400 font-bold">Inclusive Accessibility</span>
+                            <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-slate-100">Children's ASN Read Along</h3>
+                        </div>
+                        <div class="mt-2 md:mt-0 text-sm text-slate-500 dark:text-slate-400">
+                            <strong>Lead Presenter:</strong> Joanna Courtney (CALL Scotland Specialist SLT)
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-4">
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Join this 30-minute accessible Live Read Along led by <strong>Joanna Courtney</strong>, Specialist Speech and Language Therapist from CALL Scotland. This session supports children across early/first levels in ELC, ASN, and primary configurations.
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                We invite schools to enable cameras and microphones so learners can participate using symbolised resources, printable communication board overlays (Big Mack, Go Talk 9+, Little Steps), or digital soundboards like the Sounding Board iOS App.
+                            </p>
+                            <div class="bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800 p-4 rounded-2xl">
+                                <h5 class="font-bold text-purple-800 dark:text-purple-300 text-sm mb-2">Important Instructions for Educators:</h5>
+                                <p class="text-xs text-purple-700 dark:text-purple-400 leading-relaxed">
+                                    Please download the printable symbolised resource packages beforehand! Find "Cy Bear at School" symbols at 
+                                    <a href="https://www.symbolsforall.org.uk/bookbug/primary1-pack-archive/2024/" target="_blank" class="underline font-bold">Symbols for All</a>.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-3">
+                            <h4 class="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                <i class="fa-solid fa-universal-access text-purple-500"></i> Inclusive Assets
+                            </h4>
+                            <div class="space-y-2 text-xs">
+                                <a href="https://www.symbolsforall.org.uk/bookbug/using-symbolised-resources/" target="_blank" class="flex items-center text-cyber-600 dark:text-cyber-400 hover:underline">
+                                    <i class="fa-solid fa-circle-question mr-1.5"></i> How to Use Symbols Guide
+                                </a>
+                                <a href="https://apps.apple.com/gb/app/soundingboard/id390532167" target="_blank" class="flex items-center text-cyber-600 dark:text-cyber-400 hover:underline">
+                                    <i class="fa-brands fa-apple mr-1.5"></i> Download Sounding Board iOS App
+                                </a>
+                                <p class="text-slate-500 mt-2">Questions? Contact Joanna Courtney at: <a href="mailto:joanna.courtney@ed.ac.uk" class="underline font-bold text-slate-700 dark:text-slate-300">joanna.courtney@ed.ac.uk</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Gaelic Read Along Pane -->
+                <div id="pane-gme" class="tab-pane hidden space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">Gàidhlig / GME</span>
+                            <h3 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900 dark:text-slate-100">Foghlam Meadhanach Gàidhlig Read Along</h3>
+                        </div>
+                        <div class="mt-2 md:mt-0 text-sm text-slate-500 dark:text-slate-400">
+                            <strong>Neach-aithris (Presenter):</strong> Linda MacLeod (CBeebies ALBA)
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-4">
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed font-semibold italic text-sm">
+                                "GME Children's Read Along: Cy Bear aig an sgoil a 'cumail sàbhailte agus tèarainte air-loidhne."
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Thig còmhla ri <strong>Linda MacLeod</strong>, neach-taic telebhisean CBeebies ALBA agus seinneadair Gàidhlig, anns an t-seinnse beò 30 mionaid seo de "Cy Bear at School Keeping Safe and Secure Online."
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Sgeulachd spòrsail, sàbhailte agus càirdeil a tha a 'tionndadh gach leanabh gu bhith na fhìor Cyber Security Hero. Sàr-mhath airson luchd-ionnsachaidh beaga aois 4-7 ann am Foghlam Meadhan na Gàidhlig. Hip hip hurray!
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-3">
+                            <h4 class="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                <i class="fa-solid fa-language text-emerald-500"></i> Gaelic Resources
+                            </h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Tadhal air "Molaidhean airson a bhith a' cruthachadh phasganan làidir" aig Cluba nam Pàrant airson faighinn gu na dreachan didseatach.
+                            </p>
+                            <a href="https://www.parentclub.scot/articles/tips-creating-strong-passwords-stay-secure-online?utm_source=print&utm_medium=qr&utm_id=cybear" target="_blank" class="block w-full text-center mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-xl text-xs transition-all shadow-sm">
+                                <i class="fa-solid fa-circle-chevron-right mr-1"></i> Cluba nam Pàrant Links
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Search and Interactive Filters Panel -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 dark:border-slate-800 mb-12">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6 pb-6 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Master Schedule Planner</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Find, plan, and register for 30-minute Cyber Resilience sessions</p>
+                </div>
+                <!-- Reset Button -->
+                <button onclick="resetFilters()" class="px-4 py-2 text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold rounded-xl transition-all flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> Reset Filters
+                </button>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- 1. Text Search -->
+                <div>
+                    <label for="filter-search" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Search sessions</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400"></i>
+                        <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Title, host, or language..." class="pl-9 pr-4 py-2 w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyber-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <!-- 2. Event Type -->
+                <div>
+                    <label for="filter-type" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Event Category</label>
+                    <select id="filter-type" onchange="applyFilters()" class="py-2 px-3 w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyber-500">
+                        <option value="all">All Event Types</option>
+                        <option value="Educator Webinar">Educator Webinar</option>
+                        <option value="Children's Read Along">Children's Read Along</option>
+                        <option value="ASN Read Along">Children's ASN Read Along</option>
+                        <option value="Gàidhlig Read Along">Foghlam Meadhanach Gàidhlig (GME)</option>
+                    </select>
+                </div>
+
+                <!-- 3. Filter by Month/Date Range -->
+                <div>
+                    <label for="filter-month" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Filter by Month</label>
+                    <select id="filter-month" onchange="applyFilters()" class="py-2 px-3 w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyber-500">
+                        <option value="all">Any Month</option>
+                        <option value="Jun 2026">June 2026</option>
+                        <option value="Sep 2026">September 2026</option>
+                        <option value="Nov 2026">November 2026</option>
+                        <option value="Feb 2027">February 2027</option>
+                        <option value="Mar 2027">March 2027</option>
+                        <option value="May 2027">May 2027</option>
+                    </select>
+                </div>
+
+                <!-- 4. Presenter Filter -->
+                <div>
+                    <label for="filter-presenter" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Presenter</label>
+                    <select id="filter-presenter" onchange="applyFilters()" class="py-2 px-3 w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyber-500">
+                        <option value="all">Any Presenter</option>
+                        <option value="Eva">Eva Wilkinson</option>
+                        <option value="Linda MacLeod">Linda MacLeod (Gaelic)</option>
+                        <option value="Joanna Courtney">Joanna Courtney (ASN)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Active Filter Chips Area -->
+            <div id="active-filters-container" class="flex flex-wrap gap-2 mt-4 hidden">
+                <span class="text-xs text-slate-500 dark:text-slate-400 self-center">Active filters:</span>
+                <span id="chips-area" class="flex flex-wrap gap-2"></span>
+            </div>
+        </section>
+
+        <!-- Interactive Layout Controls and Data Display -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-2">
+                    <span id="results-count" class="bg-cyber-500 text-white font-bold px-2.5 py-1 rounded-lg text-xs">30</span>
+                    <span class="text-sm text-slate-500 dark:text-slate-400 font-medium">sessions found matching filters</span>
+                </div>
+                
+                <!-- View Mode Toggle (Grid vs Table) -->
+                <div class="flex bg-slate-100 dark:bg-slate-900 rounded-xl p-1" role="group" aria-label="Schedule View Mode">
+                    <button onclick="setViewMode('grid')" id="btn-view-grid" class="p-2 rounded-lg text-xs font-semibold transition-all shadow-sm bg-white dark:bg-slate-800" title="Card Grid View">
+                        <i class="fa-solid fa-grip mr-1"></i> Grid
+                    </button>
+                    <button onclick="setViewMode('table')" id="btn-view-table" class="p-2 rounded-lg text-xs font-semibold transition-all hover:bg-white/50 dark:hover:bg-slate-800/50" title="Accessible Table View">
+                        <i class="fa-solid fa-list mr-1"></i> Table
+                    </button>
+                </div>
+            </div>
+
+            <!-- Schedule View Containers -->
+            <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <!-- Accessible Responsive Table View -->
+            <div id="schedule-table-container" class="hidden overflow-x-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl">
+                <table class="w-full text-left border-collapse" id="main-data-table">
+                    <thead>
+                        <tr class="bg-slate-50 dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+                            <th scope="col" class="py-4 px-6">Star</th>
+                            <th scope="col" class="py-4 px-6">Date &amp; Time</th>
+                            <th scope="col" class="py-4 px-6">Event Title &amp; Category</th>
+                            <th scope="col" class="py-4 px-6">Presenters</th>
+                            <th scope="col" class="py-4 px-6 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedule-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                        <!-- Injected via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="schedule-empty" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800">
+                <span class="text-4xl" aria-hidden="true">🐝🔍</span>
+                <h3 class="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">No matching sessions found</h3>
+                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Try loosening your keyword search or filter requirements!</p>
+                <button onclick="resetFilters()" class="mt-4 inline-flex items-center px-4 py-2 bg-cyber-500 hover:bg-cyber-600 text-white font-semibold rounded-xl text-xs transition-all shadow-sm">
+                    Show All Sessions
+                </button>
+            </div>
+        </section>
+
+        <!-- User Personalized Planner Panel -->
+        <section id="planner-section" class="bg-gradient-to-r from-amber-500/5 to-amber-600/10 border-2 border-amber-500/20 rounded-3xl p-6 sm:p-8 shadow-xl mb-12">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-star text-amber-500"></i> My Session Planner
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Sessions you've bookmarked to keep track of. Download them as simulated calendar reminders.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearPlanner()" id="btn-clear-planner" class="px-3.5 py-1.5 text-xs bg-rose-50 dark:bg-rose-950/20 hover:bg-rose-100 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-semibold rounded-xl transition-all hidden">
+                        Clear Planner
+                    </button>
+                    <button onclick="exportPlannerAsICS()" id="btn-export-planner" class="px-3.5 py-1.5 text-xs bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl transition-all hidden flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-calendar-days"></i> Export Calendar (.ics)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bookmark Grid -->
+            <div id="planner-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically populated or displays a friendly tutorial card -->
+            </div>
+        </section>
+
+        <!-- Access Guides and Symbol Resources section -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            
+            <!-- Inclusive Learning Info Card -->
+            <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl flex flex-col justify-between">
+                <div>
+                    <span class="px-2.5 py-1 text-[10px] font-bold rounded bg-amber-100 text-amber-800 dark:bg-amber-950/30 dark:text-amber-400 uppercase tracking-widest">
+                        Inclusive ELC, ASN &amp; Primary
+                    </span>
+                    <h3 class="text-lg font-bold mt-3 mb-2 text-slate-900 dark:text-slate-100">Symbolised Resources Guide</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
+                        We welcome children with diverse communication styles to express their thoughts during the ASN session led by Joanna Courtney. Our read-alongs utilize fully compatible communication formats.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                        <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Standard Boardmaker Symbol Overlay files</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Sounding Board iOS Communication templates</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Physical Big Mack &amp; Go Talk 9+ overlays</li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+                    <a href="https://www.symbolsforall.org.uk/bookbug/primary1-pack/" target="_blank" class="px-3.5 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-semibold rounded-xl text-xs flex items-center gap-1">
+                        Symbols Pack <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                    <a href="https://www.symbolsforall.org.uk/bookbug/using-symbolised-resources/" target="_blank" class="px-3.5 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-semibold rounded-xl text-xs flex items-center gap-1">
+                        Setup Guide <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Parent Club Cy Bear Link Info Card -->
+            <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl flex flex-col justify-between">
+                <div>
+                    <span class="px-2.5 py-1 text-[10px] font-bold rounded bg-cyber-100 text-cyber-800 dark:bg-cyber-950/30 dark:text-cyber-400 uppercase tracking-widest">
+                        Digital Literacy Companion
+                    </span>
+                    <h3 class="text-lg font-bold mt-3 mb-2 text-slate-900 dark:text-slate-100">Parent Club Passcode Advice</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
+                        Access tips on creating strong passwords to stay safe online via the Scottish Government's Parent Club hub. You'll gain a complimentary online copy of <span class="italic font-semibold">Cy Bear at School: Keeping Safe and Secure Online</span>.
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Help children understand passcode lockscreens with intuitive metaphors—such as locking a physical lockbox to safe-keep favorite playground toys.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <a href="https://www.parentclub.scot/articles/tips-creating-strong-passwords-stay-secure-online?utm_source=print&utm_medium=qr&utm_id=cybear" target="_blank" class="inline-flex items-center px-4 py-2 bg-cyber-500 hover:bg-cyber-600 text-white font-semibold rounded-xl text-xs transition-all shadow-sm">
+                        Visit Parent Club Scotland <i class="fa-solid fa-chevron-right ml-1.5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Accessible Notification Toast -->
+    <div id="toast" role="alert" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-2 border border-slate-800 dark:border-slate-200">
+        <span class="text-amber-400 dark:text-amber-500 text-lg" id="toast-icon">🐻</span>
+        <span class="text-xs sm:text-sm font-semibold" id="toast-message">Session added!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300 py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-2xl mb-4" aria-hidden="true">🐻🐝🔒🛡️</p>
+            <p class="font-extrabold text-slate-900 dark:text-slate-100 mb-2">Cy Bear Cyber Resilience Campaign (2026 - 2027)</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
+                Empowering kids, parents, and teachers across Scotland to craft strong passcodes, understand cyber security, and thrive securely online.
+            </p>
+            <div class="flex justify-center space-x-6 mt-6 text-xs text-slate-400">
+                <span>Scottish Government Initiative 2026</span>
+                <span>•</span>
+                <span>Fully Accessible Digital Experience</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Complete data representing the Master Schedule 
+        const sessionsData = [
+            { id: 1, date: "Thu 18 Jun 2026", time: "10:30 - 11:00 AM", isoDate: "2026-06-18T10:30:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/15ed69f6-12ac-4ae2-9a0b-1b0e15a97b91@0ef77447-1083-4dec-b89f-27c765076840", companionUrl: "https://docs.google.com/document/d/1tdbjKkJvfnu1-kWnMf_ksHEhLt_ixGhgPnrNc0Da2JU/edit?pli=1&tab=t.0" },
+            { id: 2, date: "Thu 18 Jun 2026", time: "03:30 - 04:00 PM", isoDate: "2026-06-18T15:30:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/c3423f95-c882-4dd0-803f-6d5d82428f35@0ef77447-1083-4dec-b89f-27c765076840", companionUrl: "https://docs.google.com/document/d/1tdbjKkJvfnu1-kWnMf_ksHEhLt_ixGhgPnrNc0Da2JU/edit?pli=1&tab=t.0" },
+            { id: 3, date: "Mon 21 Sep 2026", time: "10:00 - 10:30 AM", isoDate: "2026-09-21T10:00:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/227b7599-8172-4186-b225-3904062ef249@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 4, date: "Mon 21 Sep 2026", time: "02:00 - 02:30 PM", isoDate: "2026-09-21T14:00:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/6f7fb882-3c66-462f-9ab7-ab83a08f1e16@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 5, date: "Tue 22 Sep 2026", time: "10:00 - 10:30 AM", isoDate: "2026-09-22T10:00:00", title: "Children's Read Along", type: "Children's Read Along", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/8e11b1e9-3829-41c8-99a2-f3fb8739b792@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 6, date: "Tue 22 Sep 2026", time: "02:00 - 02:30 PM", isoDate: "2026-09-22T14:00:00", title: "Children's Read Along", type: "Children's Read Along", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/2de66f0b-27b6-44a5-b650-bbd4eddf4f1d@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 7, date: "Wed 23 Sep 2026", time: "10:00 - 10:30 AM", isoDate: "2026-09-23T10:00:00", title: "Foghlam Meadhanach Gàidhlig Read Along", type: "Gàidhlig Read Along", lead: "Linda MacLeod", host: "Eva", url: "https://events.teams.microsoft.com/event/61a6b53d-6c82-49dd-adf3-73a70f9eb335@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 8, date: "Wed 23 Sep 2026", time: "02:00 - 02:30 PM", isoDate: "2026-09-23T14:00:00", title: "Foghlam Meadhanach Gàidhlig Read Along", type: "Gàidhlig Read Along", lead: "Linda MacLeod", host: "Eva", url: "https://events.teams.microsoft.com/event/384fc92d-0496-412a-95b2-b67113124a9b@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 9, date: "Wed 30 Sep 2026", time: "10:00 - 10:30 AM", isoDate: "2026-09-30T10:00:00", title: "Children's ASN Read Along", type: "ASN Read Along", lead: "Joanna Courtney", host: "Eva", url: "https://events.teams.microsoft.com/event/79d14c60-7fb1-432a-87e5-f25d3198e8f2@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 10, date: "Mon 2 Nov 2026", time: "10:00 - 10:30 AM", isoDate: "2026-11-02T10:00:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/8d13bbf9-302f-4b7d-8878-4b54a88f16b3@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 11, date: "Mon 2 Nov 2026", time: "02:00 - 02:30 PM", isoDate: "2026-11-02T14:00:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/af2c6528-9955-4902-9f80-c87077f5fbb6@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 12, date: "Tue 3 Nov 2026", time: "10:00 - 10:30 AM", isoDate: "2026-11-03T10:00:00", title: "Children's Read Along", type: "Children's Read Along", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/b3231efa-0196-4911-8fdd-d2ec5e87ba80@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 13, date: "Tue 3 Nov 2026", time: "02:00 - 02:30 PM", isoDate: "2026-11-03T14:00:00", title: "Children's Read Along", type: "Children's Read Along", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/ff142a62-1f5a-4484-a4b1-ae6045e5aaac@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 14, date: "Wed 4 Nov 2026", time: "10:00 - 10:30 AM", isoDate: "2026-11-04T10:00:00", title: "Foghlam Meadhanach Gàidhlig Read Along", type: "Gàidhlig Read Along", lead: "Linda MacLeod", host: "Eva", url: "https://events.teams.microsoft.com/event/ffc31ecc-7614-410e-b716-d277701a8422@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 15, date: "Wed 4 Nov 2026", time: "02:00 - 02:30 PM", isoDate: "2026-11-04T14:00:00", title: "Foghlam Meadhanach Gàidhlig Read Along", type: "Gàidhlig Read Along", lead: "Linda MacLeod", host: "Eva", url: "https://events.teams.microsoft.com/event/fa6a5416-bbb4-4f98-b142-2a1e908b39ce@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 16, date: "Wed 11 Nov 2026", time: "10:00 - 10:30 AM", isoDate: "2026-11-11T10:00:00", title: "Children's ASN Read Along", type: "ASN Read Along", lead: "Joanna Courtney", host: "Eva", url: "https://events.teams.microsoft.com/event/27943317-0044-468e-baaf-8604fbe864fc@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 17, date: "Mon 22 Feb 2027", time: "10:00 - 10:30 AM", isoDate: "2027-02-22T10:00:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/57d64d0d-82ef-40b6-a91a-413eebc9ec3a@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 18, date: "Mon 22 Feb 2027", time: "02:00 - 02:30 PM", isoDate: "2027-02-22T14:00:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/d9d5b1a7-1bdc-4e0d-800e-1e39aeaa18c3@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 19, date: "Tue 23 Feb 2027", time: "10:00 - 10:30 AM", isoDate: "2027-02-23T10:00:00", title: "Children's Read Along", type: "Children's Read Along", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/2778923a-4fcf-44f5-b637-3359b2105ee7@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 20, date: "Tue 23 Feb 2027", time: "02:00 - 02:30 PM", isoDate: "2027-02-23T14:00:00", title: "Children's Read Along", type: "Children's Read Along", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/2abaf041-7fc4-413c-8d82-b01e0643a96d@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 21, date: "Wed 24 Feb 2027", time: "10:00 - 10:30 AM", isoDate: "2027-02-24T10:00:00", title: "Foghlam Meadhanach Gàidhlig Read Along", type: "Gàidhlig Read Along", lead: "Linda MacLeod", host: "Eva", url: "https://events.teams.microsoft.com/event/76ccbe7c-6bfe-491a-968a-39b11de14008@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 22, date: "Wed 24 Feb 2027", time: "02:00 - 02:30 PM", isoDate: "2027-02-24T14:00:00", title: "Foghlam Meadhanach Gàidhlig Read Along", type: "Gàidhlig Read Along", lead: "Linda MacLeod", host: "Eva", url: "https://events.teams.microsoft.com/event/1e8515cc-d5fa-47c5-9665-f6c98d300bff@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 23, date: "Wed 3 Mar 2027", time: "10:00 - 10:30 AM", isoDate: "2027-03-03T10:00:00", title: "Children's ASN Read Along", type: "ASN Read Along", lead: "Joanna Courtney", host: "Eva", url: "https://events.teams.microsoft.com/event/913cf336-4e40-4bf5-84b1-0d0d6656ef4e@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 24, date: "Mon 17 May 2027", time: "10:00 - 10:30 AM", isoDate: "2027-05-17T10:00:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/68829665-37cc-41aa-b6a9-71465771458a@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 25, date: "Mon 17 May 2027", time: "02:00 - 02:30 PM", isoDate: "2027-05-17T14:00:00", title: "Educator Webinar", type: "Educator Webinar", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/263041ae-394c-4647-88fb-618fa10e322a@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 26, date: "Tue 18 May 2027", time: "10:00 - 10:30 AM", isoDate: "2027-05-18T10:00:00", title: "Children's Read Along", type: "Children's Read Along", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/39ca5b23-f5e5-4e51-8b06-50891acfdefb@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 27, date: "Tue 18 May 2027", time: "02:00 - 02:30 PM", isoDate: "2027-05-18T14:00:00", title: "Children's Read Along", type: "Children's Read Along", lead: "Eva", host: "Eva", url: "https://events.teams.microsoft.com/event/7283fb6b-1510-453d-a210-fca4eec79b69@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 28, date: "Wed 19 May 2027", time: "10:00 - 10:30 AM", isoDate: "2027-05-19T10:00:00", title: "Foghlam Meadhanach Gàidhlig Read Along", type: "Gàidhlig Read Along", lead: "Linda MacLeod", host: "Eva", url: "https://events.teams.microsoft.com/event/2af6e2fd-befe-4eee-95d4-d1cd928760de@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 29, date: "Wed 19 May 2027", time: "02:00 - 02:30 PM", isoDate: "2027-05-19T14:00:00", title: "Foghlam Meadhanach Gàidhlig Read Along", type: "Gàidhlig Read Along", lead: "Linda MacLeod", host: "Eva", url: "https://events.teams.microsoft.com/event/bd7164d2-4ecb-4524-a485-06275631dfb8@0ef77447-1083-4dec-b89f-27c765076840" },
+            { id: 30, date: "Wed 26 May 2027", time: "10:00 - 10:30 AM", isoDate: "2027-05-26T10:00:00", title: "Children's ASN Read Along", type: "ASN Read Along", lead: "Joanna Courtney", host: "Eva", url: "https://events.teams.microsoft.com/event/656a9882-e260-4219-b7b9-db0453a55367@0ef77447-1083-4dec-b89f-27c765076840" }
+        ];
+
+        // State trackers
+        let bookmarkedSessionIds = [];
+        let viewMode = 'grid'; // 'grid' | 'table'
+        let selectedTab = 'tab-educator';
+
+        // Initialize App
+        window.onload = function() {
+            // Load saved bookmarks from local storage if available
+            const saved = localStorage.getItem('cybear_bookmarks');
+            if (saved) {
+                try { bookmarkedSessionIds = JSON.parse(saved); } catch(e) { bookmarkedSessionIds = []; }
+            }
+
+            // Set up default view & initial tab rendering
+            switchTab('tab-educator');
+            applyFilters();
+            updatePlannerUI();
+            startCountdown();
+            checkSystemTheme();
+        };
+
+        // Accessibility Settings - Contrast Toggle
+        function toggleContrastMode() {
+            document.body.classList.toggle('high-contrast');
+            const allCards = document.querySelectorAll('.bg-white, .dark\\:bg-slate-900');
+            allCards.forEach(c => c.classList.toggle('high-contrast-card'));
+            
+            const titles = document.querySelectorAll('h1, h2, h3, h4');
+            titles.forEach(t => t.classList.toggle('high-contrast-text'));
+
+            const buttons = document.querySelectorAll('button:not(.tab-btn)');
+            buttons.forEach(b => b.classList.toggle('high-contrast-button'));
+
+            showToast("🐻 Shield Activated: Contrast Mode toggled!", "shield-halved");
+        }
+
+        // Font Resize Logic
+        function changeTextSize(size) {
+            // Remove previous sizes
+            document.body.classList.remove('text-xs', 'text-sm', 'text-base', 'text-lg', 'text-xl');
+            
+            // Set dynamic sizes
+            const btnNormal = document.getElementById('btn-text-normal');
+            
+            if (size === 'small') {
+                document.body.style.fontSize = '0.85rem';
+                showToast("Text size decreased", "magnifying-glass-minus");
+            } else if (size === 'normal') {
+                document.body.style.fontSize = '1rem';
+                showToast("Text size reset", "font");
+            } else if (size === 'large') {
+                document.body.style.fontSize = '1.15rem';
+                showToast("Text size increased", "magnifying-glass-plus");
+            } else if (size === 'xlarge') {
+                document.body.style.fontSize = '1.3rem';
+                showToast("Text size greatly increased", "circle-chevron-up");
+            }
+        }
+
+        // Font Dyslexic Support
+        function toggleDyslexicFont() {
+            document.body.classList.toggle('font-dyslexic');
+            showToast("OpenDyslexic Font Toggled!", "font");
+        }
+
+        // Dark Mode Logic
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            if (isDark) {
+                icon.className = "fa-solid fa-sun text-sm sm:text-base text-yellow-400";
+                showToast("Cyber Nightmode Enabled!", "moon");
+            } else {
+                icon.className = "fa-solid fa-moon text-sm sm:text-base";
+                showToast("Daylight Safe Mode!", "sun");
+            }
+        }
+
+        function checkSystemTheme() {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = "fa-solid fa-sun text-sm sm:text-base text-yellow-400";
+            }
+        }
+
+        // Filtering Engine
+        function applyFilters() {
+            const searchQuery = document.getElementById('filter-search').value.toLowerCase().trim();
+            const selectedType = document.getElementById('filter-type').value;
+            const selectedMonth = document.getElementById('filter-month').value;
+            const selectedPresenter = document.getElementById('filter-presenter').value;
+
+            const filtered = sessionsData.filter(session => {
+                // Search query match
+                const matchesSearch = !searchQuery || 
+                    session.title.toLowerCase().includes(searchQuery) ||
+                    session.type.toLowerCase().includes(searchQuery) ||
+                    session.lead.toLowerCase().includes(searchQuery) ||
+                    session.date.toLowerCase().includes(searchQuery);
+
+                // Category match
+                const matchesType = (selectedType === 'all') || (session.type === selectedType);
+
+                // Month match
+                const matchesMonth = (selectedMonth === 'all') || session.date.includes(selectedMonth);
+
+                // Presenter match
+                const matchesPresenter = (selectedPresenter === 'all') || (session.lead.includes(selectedPresenter));
+
+                return matchesSearch && matchesType && matchesMonth && matchesPresenter;
+            });
+
+            renderSessions(filtered);
+            updateFilterChips(searchQuery, selectedType, selectedMonth, selectedPresenter);
+        }
+
+        // Render Sessions depending on View Mode (Grid vs Table)
+        function renderSessions(sessions) {
+            const resultsCount = document.getElementById('results-count');
+            resultsCount.innerText = sessions.length;
+
+            const gridContainer = document.getElementById('schedule-grid');
+            const tableContainer = document.getElementById('schedule-table-container');
+            const emptyContainer = document.getElementById('schedule-empty');
+
+            if (sessions.length === 0) {
+                gridContainer.innerHTML = '';
+                tableContainer.classList.add('hidden');
+                gridContainer.classList.add('hidden');
+                emptyContainer.classList.remove('hidden');
+                return;
+            }
+
+            emptyContainer.classList.add('hidden');
+
+            if (viewMode === 'grid') {
+                tableContainer.classList.add('hidden');
+                gridContainer.classList.remove('hidden');
+                renderGrid(sessions, gridContainer);
+            } else {
+                gridContainer.classList.add('hidden');
+                tableContainer.classList.remove('hidden');
+                renderTable(sessions);
+            }
+        }
+
+        // Get custom thematic styling color badges per session category
+        function getBadgeStyles(type) {
+            switch(type) {
+                case 'Educator Webinar':
+                    return 'bg-cyber-100 text-cyber-800 dark:bg-cyber-950/40 dark:text-cyber-300 border-cyber-200 dark:border-cyber-900';
+                case "Children's Read Along":
+                    return 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-900';
+                case 'ASN Read Along':
+                    return 'bg-purple-100 text-purple-800 dark:bg-purple-950/40 dark:text-purple-300 border-purple-200 dark:border-purple-900';
+                case 'Gàidhlig Read Along':
+                    return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900';
+                default:
+                    return 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200';
+            }
+        }
+
+        // Generate Category Icon
+        function getCategoryIcon(type) {
+            switch(type) {
+                case 'Educator Webinar': return '<i class="fa-solid fa-graduation-cap"></i>';
+                case "Children's Read Along": return '<i class="fa-solid fa-book-open-reader"></i>';
+                case 'ASN Read Along': return '<i class="fa-solid fa-universal-access"></i>';
+                case 'Gàidhlig Read Along': return '<i class="fa-solid fa-feather-pointed"></i>';
+                default: return '<i class="fa-solid fa-circle-info"></i>';
+            }
+        }
+
+        // Render Schedule Grid Cards
+        function renderGrid(sessions, container) {
+            container.innerHTML = sessions.map(session => {
+                const isStarred = bookmarkedSessionIds.includes(session.id);
+                const starClass = isStarred ? 'text-amber-500 hover:text-amber-600' : 'text-slate-300 hover:text-amber-400 dark:text-slate-600';
+                const starIcon = isStarred ? 'fa-solid fa-star' : 'fa-regular fa-star';
+                const badge = getBadgeStyles(session.type);
+                const catIcon = getCategoryIcon(session.type);
+
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative group hover:-translate-y-1">
+                        <button onclick="toggleBookmark(${session.id})" class="absolute top-5 right-5 p-2 rounded-full bg-slate-50 dark:bg-slate-950 shadow-sm transition-all z-10" aria-label="Bookmark this session">
+                            <i class="${starIcon} ${starClass} text-lg"></i>
+                        </button>
+
+                        <div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-2.5 py-1 text-[10px] font-bold rounded-lg border uppercase tracking-wider ${badge}">
+                                    ${catIcon} ${session.type}
+                                </span>
+                            </div>
+
+                            <h3 class="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-cyber-500 transition-colors mb-2">
+                                ${session.title}
+                            </h3>
+
+                            <div class="space-y-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
+                                <p class="flex items-center"><i class="fa-regular fa-calendar mr-2 text-cyber-500"></i> ${session.date}</p>
+                                <p class="flex items-center"><i class="fa-regular fa-clock mr-2 text-cyber-500"></i> ${session.time} <span class="ml-1 text-[10px] text-slate-400">(30 Mins)</span></p>
+                                <p class="flex items-center"><i class="fa-regular fa-user mr-2 text-amber-500"></i> Lead: ${session.lead} ${session.host ? `• Host: ${session.host}` : ''}</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                            ${session.companionUrl ? `
+                            <a href="${session.companionUrl}" target="_blank" class="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-semibold rounded-xl text-xs flex items-center gap-1">
+                                Docs <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                            ` : '<span></span>'}
+
+                            <a href="${session.url}" target="_blank" class="px-4 py-2 bg-gradient-to-r from-cyber-500 to-indigo-600 hover:from-cyber-600 hover:to-indigo-700 text-white font-bold rounded-xl text-xs transition-all flex items-center gap-1.5 shadow-md">
+                                <i class="fa-solid fa-arrow-pointer"></i> Register Here
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Schedule Table rows
+        function renderTable(sessions) {
+            const tableBody = document.getElementById('schedule-table-body');
+            tableBody.innerHTML = sessions.map(session => {
+                const isStarred = bookmarkedSessionIds.includes(session.id);
+                const starClass = isStarred ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600';
+                const starIcon = isStarred ? 'fa-solid fa-star' : 'fa-regular fa-star';
+                const badge = getBadgeStyles(session.type);
+                const catIcon = getCategoryIcon(session.type);
+
+                return `
+                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                        <!-- Star Column -->
+                        <td class="py-4 px-6 text-center">
+                            <button onclick="toggleBookmark(${session.id})" aria-label="Star session">
+                                <i class="${starIcon} ${starClass} text-lg hover:text-amber-500"></i>
+                            </button>
+                        </td>
+                        
+                        <!-- Date & Time -->
+                        <td class="py-4 px-6">
+                            <div class="font-semibold text-slate-900 dark:text-slate-100">${session.date}</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">${session.time} <span class="text-slate-400">(30m)</span></div>
+                        </td>
+
+                        <!-- Event Title -->
+                        <td class="py-4 px-6">
+                            <div class="font-bold text-slate-900 dark:text-slate-100">${session.title}</div>
+                            <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 text-[10px] font-bold rounded border uppercase tracking-wider ${badge}">
+                                ${catIcon} ${session.type}
+                            </span>
+                        </td>
+
+                        <!-- Presenter -->
+                        <td class="py-4 px-6 text-xs text-slate-600 dark:text-slate-400">
+                            <div><strong>Lead:</strong> ${session.lead}</div>
+                            <div><strong>Host:</strong> ${session.host}</div>
+                        </td>
+
+                        <!-- Actions -->
+                        <td class="py-4 px-6 text-right">
+                            <div class="flex items-center justify-end gap-2">
+                                ${session.companionUrl ? `
+                                <a href="${session.companionUrl}" target="_blank" class="px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-semibold rounded-lg text-xs" title="View Companon Docs">
+                                    <i class="fa-solid fa-file-invoice"></i>
+                                </a>
+                                ` : ''}
+                                <a href="${session.url}" target="_blank" class="px-3.5 py-1.5 bg-cyber-500 hover:bg-cyber-600 text-white font-bold rounded-xl text-xs transition-all inline-flex items-center gap-1 shadow-sm">
+                                    Register <i class="fa-solid fa-circle-arrow-right"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Helper to update visual filters status area
+        function updateFilterChips(search, type, month, presenter) {
+            const container = document.getElementById('active-filters-container');
+            const chipsArea = document.getElementById('chips-area');
+            let chips = [];
+
+            if (search) chips.push({ label: `"${search}"`, type: 'search' });
+            if (type !== 'all') chips.push({ label: type, type: 'type' });
+            if (month !== 'all') chips.push({ label: month, type: 'month' });
+            if (presenter !== 'all') chips.push({ label: `Presenter: ${presenter}`, type: 'presenter' });
+
+            if (chips.length > 0) {
+                container.classList.remove('hidden');
+                chipsArea.innerHTML = chips.map(chip => `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold">
+                        ${chip.label}
+                        <button onclick="clearSpecificFilter('${chip.type}')" class="hover:text-rose-500 font-bold" aria-label="Remove filter">&times;</button>
+                    </span>
+                `).join('');
+            } else {
+                container.classList.add('hidden');
+            }
+        }
+
+        // Clear filter utility
+        function clearSpecificFilter(category) {
+            if (category === 'search') document.getElementById('filter-search').value = '';
+            if (category === 'type') document.getElementById('filter-type').value = 'all';
+            if (category === 'month') document.getElementById('filter-month').value = 'all';
+            if (category === 'presenter') document.getElementById('filter-presenter').value = 'all';
+            applyFilters();
+        }
+
+        // Reset all system filters
+        function resetFilters() {
+            document.getElementById('filter-search').value = '';
+            document.getElementById('filter-type').value = 'all';
+            document.getElementById('filter-month').value = 'all';
+            document.getElementById('filter-presenter').value = 'all';
+            applyFilters();
+            showToast("Filters successfully reset!", "arrow-rotate-left");
+        }
+
+        // Change Schedule View Format
+        function setViewMode(mode) {
+            viewMode = mode;
+            const btnGrid = document.getElementById('btn-view-grid');
+            const btnTable = document.getElementById('btn-view-table');
+
+            if (mode === 'grid') {
+                btnGrid.classList.add('bg-white', 'dark:bg-slate-800');
+                btnTable.classList.remove('bg-white', 'dark:bg-slate-800');
+            } else {
+                btnTable.classList.add('bg-white', 'dark:bg-slate-800');
+                btnGrid.classList.remove('bg-white', 'dark:bg-slate-800');
+            }
+            applyFilters();
+        }
+
+        // Bookmark/Unbookmark System
+        function toggleBookmark(id) {
+            const index = bookmarkedSessionIds.indexOf(id);
+            const session = sessionsData.find(s => s.id === id);
+
+            if (index === -1) {
+                bookmarkedSessionIds.push(id);
+                showToast(`"${session.title}" added to your Personal Planner!`, "star");
+            } else {
+                bookmarkedSessionIds.splice(index, 1);
+                showToast(`"${session.title}" removed from Planner.`, "circle-minus");
+            }
+
+            localStorage.setItem('cybear_bookmarks', JSON.stringify(bookmarkedSessionIds));
+            applyFilters();
+            updatePlannerUI();
+        }
+
+        // Render My Planner area
+        function updatePlannerUI() {
+            const countBadge = document.getElementById('planner-count');
+            countBadge.innerText = bookmarkedSessionIds.length;
+
+            const plannerGrid = document.getElementById('planner-grid');
+            const btnClear = document.getElementById('btn-clear-planner');
+            const btnExport = document.getElementById('btn-export-planner');
+
+            const starredSessions = sessionsData.filter(s => bookmarkedSessionIds.includes(s.id));
+
+            if (starredSessions.length === 0) {
+                btnClear.classList.add('hidden');
+                btnExport.classList.add('hidden');
+                plannerGrid.innerHTML = `
+                    <div class="col-span-full bg-white/50 dark:bg-slate-900/40 border border-dashed border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center text-slate-500 dark:text-slate-400">
+                        <span class="text-3xl" aria-hidden="true">⭐</span>
+                        <h4 class="font-bold text-slate-900 dark:text-slate-100 mt-2">Your Planner is Empty</h4>
+                        <p class="text-xs mt-1">Tap the star star icon on any master session above to curate a custom schedule list here!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            btnClear.classList.remove('hidden');
+            btnExport.classList.remove('hidden');
+
+            plannerGrid.innerHTML = starredSessions.map(session => {
+                const badge = getBadgeStyles(session.type);
+                const catIcon = getCategoryIcon(session.type);
+
+                return `
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md relative flex flex-col justify-between">
+                        <button onclick="toggleBookmark(${session.id})" class="absolute top-4 right-4 text-amber-500 hover:text-slate-400" aria-label="Remove Bookmark">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+                        <div>
+                            <span class="inline-block px-2 py-0.5 text-[9px] font-bold rounded-md border uppercase tracking-wider mb-2 ${badge}">
+                                ${catIcon} ${session.type}
+                            </span>
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 mb-2">${session.title}</h4>
+                            <div class="text-[11px] space-y-1 text-slate-500 dark:text-slate-400">
+                                <p><i class="fa-regular fa-calendar"></i> ${session.date}</p>
+                                <p><i class="fa-regular fa-clock"></i> ${session.time}</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <button onclick="downloadSingleICS(${session.id})" class="text-[10px] text-amber-600 dark:text-amber-400 font-bold hover:underline">
+                                <i class="fa-solid fa-download mr-1"></i> Get iCal file
+                            </button>
+                            <a href="${session.url}" target="_blank" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold rounded-lg">
+                                Join Teams
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Export All Bookmarks to standard Calendar File format (ICS)
+        function exportPlannerAsICS() {
+            const starred = sessionsData.filter(s => bookmarkedSessionIds.includes(s.id));
+            if (starred.length === 0) return;
+
+            let icsContent = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Cy Bear Cyber Resilience Planner//EN\n";
+            
+            starred.forEach(session => {
+                // Approximate 2026/2027 calendar strings for standard iCal parser
+                const year = session.date.includes("2026") ? "2026" : "2027";
+                let monthStr = "06"; // default
+                if(session.date.includes("Sep")) monthStr = "09";
+                if(session.date.includes("Nov")) monthStr = "11";
+                if(session.date.includes("Feb")) monthStr = "02";
+                if(session.date.includes("Mar")) monthStr = "03";
+                if(session.date.includes("May")) monthStr = "05";
+
+                const dayRaw = session.date.match(/\d+/);
+                const day = dayRaw ? dayRaw[0].padStart(2, '0') : "18";
+                
+                // Set simple morning vs afternoon DTStart string
+                const hour = session.time.startsWith("10") ? "100000" : "140000";
+                const endHour = session.time.startsWith("10") ? "103000" : "143000";
+
+                icsContent += `BEGIN:VEVENT\n`;
+                icsContent += `SUMMARY:Cy Bear Session: ${session.title} (${session.type})\n`;
+                icsContent += `DTSTART:${year}${monthStr}${day}T${hour}\n`;
+                icsContent += `DTEND:${year}${monthStr}${day}T${endHour}\n`;
+                icsContent += `DESCRIPTION:Cy Bear Cyber Resilience. Join at: ${session.url}\n`;
+                icsContent += `LOCATION:Microsoft Teams Online Live\n`;
+                icsContent += `END:VEVENT\n`;
+            });
+
+            icsContent += "END:VCALENDAR";
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", "cybear_master_schedule_planner.ics");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Successfully downloaded your bulk ICS calendar planner!", "calendar-check");
+        }
+
+        function downloadSingleICS(id) {
+            const session = sessionsData.find(s => s.id === id);
+            if (!session) return;
+            
+            let icsContent = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Cy Bear Planner Single//EN\n";
+            const year = session.date.includes("2026") ? "2026" : "2027";
+            let monthStr = "06";
+            if(session.date.includes("Sep")) monthStr = "09";
+            if(session.date.includes("Nov")) monthStr = "11";
+            if(session.date.includes("Feb")) monthStr = "02";
+            if(session.date.includes("Mar")) monthStr = "03";
+            if(session.date.includes("May")) monthStr = "05";
+
+            const dayRaw = session.date.match(/\d+/);
+            const day = dayRaw ? dayRaw[0].padStart(2, '0') : "18";
+            
+            const hour = session.time.startsWith("10") ? "100000" : "140000";
+            const endHour = session.time.startsWith("10") ? "103000" : "143000";
+
+            icsContent += `BEGIN:VEVENT\n`;
+            icsContent += `SUMMARY:Cy Bear Session: ${session.title}\n`;
+            icsContent += `DTSTART:${year}${monthStr}${day}T${hour}\n`;
+            icsContent += `DTEND:${year}${monthStr}${day}T${endHour}\n`;
+            icsContent += `DESCRIPTION:Cy Bear Cyber Resilience. Join here: ${session.url}\n`;
+            icsContent += `LOCATION:Microsoft Teams Online Live\n`;
+            icsContent += `END:VEVENT\n`;
+            icsContent += "END:VCALENDAR";
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", `cybear_session_${id}.ics`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Single session schedule downloaded!", "calendar-arrow-down");
+        }
+
+        function clearPlanner() {
+            bookmarkedSessionIds = [];
+            localStorage.setItem('cybear_bookmarks', JSON.stringify([]));
+            applyFilters();
+            updatePlannerUI();
+            showToast("All starred planner items cleared.", "trash");
+        }
+
+        // Dynamic simulated upcoming event countdown
+        function startCountdown() {
+            const timerEl = document.getElementById('countdown-timer');
+            const sessionTitleEl = document.getElementById('next-session-title');
+
+            function tick() {
+                // Find nearest future event relative to now, or if current year > 2027, simulate a future countdown
+                const now = new Date();
+                let futureSessions = sessionsData.map(s => {
+                    return { ...s, parsedDate: new Date(s.isoDate) };
+                }).filter(s => s.parsedDate > now);
+
+                // If all real schedule dates are past, let's offset to simulate an upcoming event for visual demonstration
+                let targetSession = futureSessions[0];
+                if (!targetSession) {
+                    // Fallback to simulating countdown from today + 2 days for aesthetic playability
+                    const simulatedTarget = new Date();
+                    simulatedTarget.setDate(now.getDate() + 2);
+                    simulatedTarget.setHours(10, 0, 0, 0);
+                    targetSession = {
+                        title: "Interactive Children's Read-Along (Encore Play)",
+                        parsedDate: simulatedTarget
+                    };
+                }
+
+                sessionTitleEl.innerText = targetSession.title;
+
+                const diff = targetSession.parsedDate - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                timerEl.innerText = `${days}d ${hours}h ${mins}m ${secs}s`;
+            }
+
+            setInterval(tick, 1000);
+            tick();
+        }
+
+        // Tab Switch Panel Logic
+        function switchTab(tabId) {
+            selectedTab = tabId;
+            const buttons = document.querySelectorAll('.tab-btn');
+            const panes = document.querySelectorAll('.tab-pane');
+
+            buttons.forEach(btn => {
+                if (btn.id === `btn-${tabId}`) {
+                    btn.classList.add('bg-white', 'text-slate-900', 'shadow-sm', 'dark:bg-slate-800', 'dark:text-white');
+                    btn.classList.remove('text-slate-500', 'dark:text-slate-400', 'hover:text-slate-900');
+                    btn.setAttribute('aria-selected', 'true');
+                } else {
+                    btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm', 'dark:bg-slate-800', 'dark:text-white');
+                    btn.classList.add('text-slate-500', 'dark:text-slate-400', 'hover:text-slate-900');
+                    btn.setAttribute('aria-selected', 'false');
+                }
+            });
+
+            panes.forEach(pane => {
+                if (pane.id === `pane-${tabId.replace('tab-', '')}`) {
+                    pane.classList.remove('hidden');
+                } else {
+                    pane.classList.add('hidden');
+                }
+            });
+        }
+
+        // Custom Friendly Notification Toast
+        function showToast(message, iconName = "bear") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+            
+            if (iconName === "bear") {
+                toastIcon.innerHTML = "🐻";
+            } else {
+                toastIcon.innerHTML = `<i class="fa-solid fa-${iconName}"></i>`;
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
